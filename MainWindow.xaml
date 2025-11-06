@@ -1,0 +1,174 @@
+﻿<Window x:Class="ThreadingPractice.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MainWindow" 
+        Height="700" Width="900"
+        WindowStartupLocation="CenterScreen">
+
+    <TabControl Margin="10">
+        <TabItem Header="1. Запуск процессов">
+            <ScrollViewer>
+                <StackPanel Margin="10">
+                    <TextBlock Text="Запуск Notepad с отслеживанием завершения" 
+                               FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button x:Name="btnStartNotepad" Content="Запустить Notepad" 
+                                Click="BtnStartNotepad_Click" Padding="10,5" Margin="0,0,10,0"/>
+                        <Button x:Name="btnStartCalc" Content="Запустить Калькулятор" 
+                                Click="BtnStartCalc_Click" Padding="10,5" Margin="0,0,10,0"/>
+                        <Button x:Name="btnKillProcess" Content="Завершить процесс" 
+                                Click="BtnKillProcess_Click" Padding="10,5" 
+                                Background="LightCoral" IsEnabled="False"/>
+                    </StackPanel>
+
+                    <GroupBox Header="Статус процессов" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock x:Name="txtProcessStatus" Text="Процессы не запущены" 
+                                       Margin="5" FontSize="12"/>
+                            <ListView x:Name="lstProcesses" Height="150">
+                                <ListView.View>
+                                    <GridView>
+                                        <GridViewColumn Header="ID" Width="80" DisplayMemberBinding="{Binding Id}"/>
+                                        <GridViewColumn Header="Имя" Width="150" DisplayMemberBinding="{Binding ProcessName}"/>
+                                        <GridViewColumn Header="Статус" Width="100" DisplayMemberBinding="{Binding Status}"/>
+                                    </GridView>
+                                </ListView.View>
+                            </ListView>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <TextBlock Text="Лог событий:" FontWeight="Bold" Margin="0,10,0,5"/>
+                    <TextBox x:Name="txtProcessLog" Height="200" IsReadOnly="True" 
+                             VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="10"/>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+
+        <TabItem Header="2. Фоновая загрузка">
+            <ScrollViewer>
+                <StackPanel Margin="10">
+                    <TextBlock Text="Загрузка данных в фоновом потоке" 
+                               FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button x:Name="btnStartLoading" Content="Начать загрузку" 
+                                Click="BtnStartLoading_Click" Padding="10,5" Margin="0,0,10,0"/>
+                        <Button x:Name="btnStopLoading" Content="Остановить загрузку" 
+                                Click="BtnStopLoading_Click" Padding="10,5" 
+                                Background="LightCoral" IsEnabled="False"/>
+                        <Button x:Name="btnCreateTestFile" Content="Создать тестовый файл" 
+                                Click="BtnCreateTestFile_Click" Padding="10,5" Margin="20,0,0,0"/>
+                    </StackPanel>
+
+                    <GroupBox Header="Прогресс загрузки" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock x:Name="txtLoadStatus" Text="Готов к загрузке" Margin="5"/>
+                            <ProgressBar x:Name="progressBar" Height="20" Margin="5"/>
+                            <TextBlock x:Name="txtProgress" Text="0%" HorizontalAlignment="Center" Margin="5"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <GroupBox Header="Загруженные данные" Margin="0,0,0,10">
+                        <TextBox x:Name="txtLoadedData" Height="150" IsReadOnly="True" 
+                                 VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="10"/>
+                    </GroupBox>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+
+        <TabItem Header="3. Синхронизация lock">
+            <ScrollViewer>
+                <StackPanel Margin="10">
+                    <TextBlock Text="Синхронизация потоков с помощью lock" 
+                               FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button x:Name="btnStartIncrement" Content="Запустить инкремент" 
+                                Click="BtnStartIncrement_Click" Padding="10,5" Margin="0,0,10,0"/>
+                        <Button x:Name="btnStopIncrement" Content="Остановить" 
+                                Click="BtnStopIncrement_Click" Padding="10,5" 
+                                Background="LightCoral" IsEnabled="False"/>
+                        <TextBlock Text="Количество потоков:" VerticalAlignment="Center" Margin="20,0,10,0"/>
+                        <TextBox x:Name="txtThreadCount" Text="2" Width="40" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <GroupBox Header="Результаты инкремента" Margin="0,0,0,10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="5">
+                                <TextBlock Text="БЕЗ синхронизации (lock):" FontWeight="Bold" Margin="0,0,0,5"/>
+                                <TextBlock x:Name="txtUnsafeCounter" Text="0" FontSize="24" FontWeight="Bold" 
+                                           Foreground="Red" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="txtUnsafeStatus" Text="Ожидание..." FontSize="10" 
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="5">
+                                <TextBlock Text="С синхронизацией (lock):" FontWeight="Bold" Margin="0,0,0,5"/>
+                                <TextBlock x:Name="txtSafeCounter" Text="0" FontSize="24" FontWeight="Bold" 
+                                           Foreground="Green" HorizontalAlignment="Center"/>
+                                <TextBlock x:Name="txtSafeStatus" 
+                                           Text="Ожидание..." FontSize="10" 
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                    </GroupBox>
+
+                    <TextBlock Text="Лог потоков:" FontWeight="Bold" Margin="0,10,0,5"/>
+                    <TextBox x:Name="txtThreadLog" Height="150" IsReadOnly="True" 
+                             VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="9"/>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+
+        <TabItem Header="4. Семафоры">
+            <ScrollViewer>
+                <StackPanel Margin="10">
+                    <TextBlock Text="Ограничение параллелизма с помощью SemaphoreSlim" 
+                               FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button x:Name="btnStartSemaphore" Content="Запустить потоки" 
+                                Click="BtnStartSemaphore_Click" Padding="10,5" Margin="0,0,10,0"/>
+                        <Button x:Name="btnStopSemaphore" Content="Остановить" 
+                                Click="BtnStopSemaphore_Click" Padding="10,5" 
+                                Background="LightCoral" IsEnabled="False"/>
+                        <TextBlock Text="Макс. параллелизм:" VerticalAlignment="Center" Margin="20,0,10,0"/>
+                        <TextBox x:Name="txtMaxParallelism" Text="3" Width="30" VerticalAlignment="Center"/>
+                        <TextBlock Text="Всего потоков:" VerticalAlignment="Center" Margin="10,0,10,0"/>
+                        <TextBox x:Name="txtTotalThreads" Text="10" Width="30" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <GroupBox Header="Статус потоков" Margin="0,0,0,10">
+                        <ItemsControl x:Name="itemsThreadStatus">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="LightGray" BorderThickness="1" Margin="2" Padding="5">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding ThreadId}" Width="40" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding Status}" Width="150" Margin="10,0,0,0"/>
+                                            <TextBlock Text="{Binding Progress}" Width="100" Margin="10,0,0,0"/>
+                                            <ProgressBar Value="{Binding ProgressValue}" Width="200" Height="10" 
+                                                         Margin="10,0,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </GroupBox>
+
+                    <TextBlock x:Name="txtSemaphoreStatus" Text="Готов к работе" Margin="0,5,0,5"/>
+
+                    <TextBlock Text="Лог семафора:" FontWeight="Bold" Margin="0,10,0,5"/>
+                    <TextBox x:Name="txtSemaphoreLog" Height="150" IsReadOnly="True" 
+                             VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="9"/>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+</Window>
